@@ -40,62 +40,49 @@ class _LoginPageState extends State<LoginPage> {
       body: Stack(
         children: [
           // ── FONDO DE LÍQUIDOS/GRADIENTES (Aura Glow) ────────────────
+          // Usamos círculos de color sólido con opacidad y un gran blur encima.
+          // Esto garantiza compatibilidad perfecta y renderizado nativo en Flutter Web.
           Positioned(
-            top: -150,
-            right: -100,
+            top: -120,
+            right: -80,
             child: Container(
-              width: 350,
-              height: 350,
+              width: 320,
+              height: 320,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    brandBlue.withValues(alpha: 0.6),
-                    brandBlue.withValues(alpha: 0.0),
-                  ],
-                ),
+                color: brandBlue.withOpacity(0.55),
               ),
             ),
           ),
           Positioned(
-            bottom: -150,
-            left: -100,
+            bottom: -120,
+            left: -80,
             child: Container(
-              width: 400,
-              height: 400,
+              width: 360,
+              height: 360,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    brandGreen.withValues(alpha: 0.5),
-                    brandGreen.withValues(alpha: 0.0),
-                  ],
-                ),
+                color: brandGreen.withOpacity(0.4),
               ),
             ),
           ),
           Positioned(
-            top: 250,
-            left: -150,
+            top: 220,
+            left: -120,
             child: Container(
-              width: 300,
-              height: 300,
+              width: 260,
+              height: 260,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    brandBlue.withValues(alpha: 0.4),
-                    brandBlue.withValues(alpha: 0.0),
-                  ],
-                ),
+                color: brandBlue.withOpacity(0.3),
               ),
             ),
           ),
           
-          // Efecto de desenfoque general para el fondo líquido
+          // Desenfoque general que convierte los círculos en auras líquidas brillantes
           Positioned.fill(
             child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 80, sigmaY: 80),
+              filter: ImageFilter.blur(sigmaX: 60, sigmaY: 60),
               child: const SizedBox.shrink(),
             ),
           ),
@@ -140,10 +127,10 @@ class _LoginPageState extends State<LoginPage> {
                         child: Container(
                           padding: const EdgeInsets.all(28),
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.03),
+                            color: Colors.white.withOpacity(0.03),
                             borderRadius: BorderRadius.circular(30),
                             border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.12),
+                              color: Colors.white.withOpacity(0.12),
                               width: 1.5,
                             ),
                           ),
@@ -170,10 +157,10 @@ class _LoginPageState extends State<LoginPage> {
                                   labelStyle: const TextStyle(color: Colors.white60),
                                   prefixIcon: const Icon(Icons.email_outlined, color: brandGreen),
                                   filled: true,
-                                  fillColor: Colors.white.withValues(alpha: 0.03),
+                                  fillColor: Colors.white.withOpacity(0.03),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
-                                    borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
+                                    borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
@@ -193,10 +180,10 @@ class _LoginPageState extends State<LoginPage> {
                                   labelStyle: const TextStyle(color: Colors.white60),
                                   prefixIcon: const Icon(Icons.lock_outlined, color: brandGreen),
                                   filled: true,
-                                  fillColor: Colors.white.withValues(alpha: 0.03),
+                                  fillColor: Colors.white.withOpacity(0.03),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
-                                    borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
+                                    borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
@@ -233,9 +220,9 @@ class _LoginPageState extends State<LoginPage> {
                                     margin: const EdgeInsets.only(bottom: 20),
                                     padding: const EdgeInsets.all(12),
                                     decoration: BoxDecoration(
-                                      color: Colors.red.withValues(alpha: 0.1),
+                                      color: Colors.red.withOpacity(0.1),
                                       borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
+                                      border: Border.all(color: Colors.red.withOpacity(0.3)),
                                     ),
                                     child: Row(
                                       children: [
@@ -253,7 +240,7 @@ class _LoginPageState extends State<LoginPage> {
                                 },
                               ),
 
-                              // Botón de Login (Gradient)
+                              // Botón de Login Estilo Vidrio / Gradiente Premium (Pill)
                               RxBuilder<bool>(
                                 reactive: authController.isLoading,
                                 builder: (context, loading) {
@@ -261,7 +248,7 @@ class _LoginPageState extends State<LoginPage> {
                                     width: double.infinity,
                                     height: 52,
                                     decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(16),
+                                      borderRadius: BorderRadius.circular(26), // Forma de píldora
                                       gradient: const LinearGradient(
                                         colors: [brandBlue, brandGreen],
                                         begin: Alignment.centerLeft,
@@ -269,48 +256,48 @@ class _LoginPageState extends State<LoginPage> {
                                       ),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: brandGreen.withValues(alpha: 0.3),
-                                          blurRadius: 12,
-                                          offset: const Offset(0, 4),
+                                          color: brandGreen.withOpacity(0.35),
+                                          blurRadius: 15,
+                                          offset: const Offset(0, 5),
                                         ),
                                       ],
                                     ),
-                                    child: ElevatedButton(
-                                      onPressed: loading
-                                          ? null
-                                          : () async {
-                                              final ok = await authController.login(
-                                                _emailController.text,
-                                                _passwordController.text,
-                                              );
-                                              if (ok && context.mounted) {
-                                                context.go('/dashboard');
-                                              }
-                                            },
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.transparent,
-                                        shadowColor: Colors.transparent,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(16),
+                                    child: Material(
+                                      color: Colors.transparent,
+                                      child: InkWell(
+                                        borderRadius: BorderRadius.circular(26),
+                                        onTap: loading
+                                            ? null
+                                            : () async {
+                                                final ok = await authController.login(
+                                                  _emailController.text,
+                                                  _passwordController.text,
+                                                );
+                                                if (ok && context.mounted) {
+                                                  context.go('/dashboard');
+                                                }
+                                              },
+                                        child: Center(
+                                          child: loading
+                                              ? const SizedBox(
+                                                  height: 24,
+                                                  width: 24,
+                                                  child: CircularProgressIndicator(
+                                                    color: Colors.white,
+                                                    strokeWidth: 2.5,
+                                                  ),
+                                                )
+                                              : Text(
+                                                  'Iniciar Sesión',
+                                                  style: GoogleFonts.outfit(
+                                                    fontSize: 16,
+                                                    fontWeight: FontWeight.bold,
+                                                    color: Colors.white,
+                                                    letterSpacing: 0.5,
+                                                  ),
+                                                ),
                                         ),
                                       ),
-                                      child: loading
-                                          ? const SizedBox(
-                                              height: 24,
-                                              width: 24,
-                                              child: CircularProgressIndicator(
-                                                color: Colors.white,
-                                                strokeWidth: 2.5,
-                                              ),
-                                            )
-                                          : Text(
-                                              'Iniciar Sesión',
-                                              style: GoogleFonts.outfit(
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors.white,
-                                              ),
-                                            ),
                                     ),
                                   );
                                 },
@@ -322,7 +309,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     const SizedBox(height: 32),
 
-                    // Modo Demostración Rápida (Glassmorphic look)
+                    // Modo Demostración Rápida (Glassmorphic pills elegantes)
                     Text(
                       '⎯⎯⎯⎯   MODO DEMOSTRACIÓN RÁPIDA   ⎯⎯⎯⎯',
                       style: GoogleFonts.outfit(
@@ -336,39 +323,79 @@ class _LoginPageState extends State<LoginPage> {
                     Row(
                       children: [
                         Expanded(
-                          child: OutlinedButton.icon(
-                            onPressed: () {
-                              authController.loginDemoBypass('customer');
-                              context.go('/dashboard');
-                            },
-                            icon: const Icon(Icons.person_outline_rounded, size: 18),
-                            label: const Text('Rol Cliente'),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: const Color(0xFFFF007F),
-                              backgroundColor: const Color(0xFFFF007F).withValues(alpha: 0.05),
-                              side: BorderSide(color: const Color(0xFFFF007F).withValues(alpha: 0.3)),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                              padding: const EdgeInsets.symmetric(vertical: 14),
-                              textStyle: GoogleFonts.outfit(fontWeight: FontWeight.bold),
+                          child: Container(
+                            height: 46,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(23),
+                              color: Colors.white.withOpacity(0.04),
+                              border: Border.all(
+                                color: const Color(0xFFFF007F).withOpacity(0.3),
+                                width: 1.2,
+                              ),
+                            ),
+                            child: Material(
+                              color: Colors.transparent,
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(23),
+                                onTap: () {
+                                  authController.loginDemoBypass('customer');
+                                  context.go('/dashboard');
+                                },
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    const Icon(Icons.person_outline_rounded, size: 16, color: Color(0xFFFF007F)),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      'Rol Cliente',
+                                      style: GoogleFonts.outfit(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: OutlinedButton.icon(
-                            onPressed: () {
-                              authController.loginDemoBypass('admin');
-                              context.go('/dashboard');
-                            },
-                            icon: const Icon(Icons.storefront_outlined, size: 18),
-                            label: const Text('Rol Comercio'),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: const Color(0xFF39FF14),
-                              backgroundColor: const Color(0xFF39FF14).withValues(alpha: 0.05),
-                              side: BorderSide(color: const Color(0xFF39FF14).withValues(alpha: 0.3)),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                              padding: const EdgeInsets.symmetric(vertical: 14),
-                              textStyle: GoogleFonts.outfit(fontWeight: FontWeight.bold),
+                          child: Container(
+                            height: 46,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(23),
+                              color: Colors.white.withOpacity(0.04),
+                              border: Border.all(
+                                color: const Color(0xFF39FF14).withOpacity(0.3),
+                                width: 1.2,
+                              ),
+                            ),
+                            child: Material(
+                              color: Colors.transparent,
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(23),
+                                onTap: () {
+                                  authController.loginDemoBypass('admin');
+                                  context.go('/dashboard');
+                                },
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    const Icon(Icons.storefront_outlined, size: 16, color: Color(0xFF39FF14)),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      'Rol Comercio',
+                                      style: GoogleFonts.outfit(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -441,68 +468,75 @@ class _DashPayLogoPainter extends CustomPainter {
     final double w = size.width;
     final double h = size.height;
 
-    // Draw the 3 waves on the left
+    // Ajustamos la traslación para centrarlo perfectamente
+    canvas.save();
+    canvas.translate(w * 0.02, 0);
+
+    // Dibujamos las 3 ondas de velocidad de la izquierda
     final pathWave1 = Path()
-      ..moveTo(w * 0.22, h * 0.40)
-      ..quadraticBezierTo(w * 0.35, h * 0.38, w * 0.42, h * 0.42)
-      ..quadraticBezierTo(w * 0.32, h * 0.44, w * 0.24, h * 0.45)
+      ..moveTo(w * 0.15, h * 0.42)
+      ..quadraticBezierTo(w * 0.28, h * 0.40, w * 0.35, h * 0.44)
+      ..quadraticBezierTo(w * 0.25, h * 0.46, w * 0.17, h * 0.47)
       ..close();
     canvas.drawPath(pathWave1, paintBlue);
 
     final pathWave2 = Path()
-      ..moveTo(w * 0.14, h * 0.50)
-      ..quadraticBezierTo(w * 0.30, h * 0.48, w * 0.40, h * 0.52)
-      ..quadraticBezierTo(w * 0.28, h * 0.54, w * 0.18, h * 0.55)
+      ..moveTo(w * 0.07, h * 0.52)
+      ..quadraticBezierTo(w * 0.23, h * 0.50, w * 0.33, h * 0.54)
+      ..quadraticBezierTo(w * 0.21, h * 0.56, w * 0.11, h * 0.57)
       ..close();
     canvas.drawPath(pathWave2, paintBlue);
 
     final pathWave3 = Path()
-      ..moveTo(w * 0.20, h * 0.60)
-      ..quadraticBezierTo(w * 0.32, h * 0.58, w * 0.36, h * 0.62)
-      ..quadraticBezierTo(w * 0.28, h * 0.64, w * 0.22, h * 0.64)
+      ..moveTo(w * 0.13, h * 0.62)
+      ..quadraticBezierTo(w * 0.25, h * 0.60, w * 0.29, h * 0.64)
+      ..quadraticBezierTo(w * 0.21, h * 0.66, w * 0.15, h * 0.66)
       ..close();
     canvas.drawPath(pathWave3, paintBlue);
 
-    // Draw the D loop (right side)
+    // Dibujamos el bucle de la 'D' (lado derecho)
     final pathLoop = Path()
       ..fillType = PathFillType.evenOdd;
     
-    // Outer D shape
-    pathLoop.moveTo(w * 0.37, h * 0.28);
-    pathLoop.quadraticBezierTo(w * 0.42, h * 0.28, w * 0.50, h * 0.28);
-    pathLoop.cubicTo(w * 0.72, h * 0.28, w * 0.72, h * 0.78, w * 0.50, h * 0.78);
-    pathLoop.quadraticBezierTo(w * 0.42, h * 0.78, w * 0.34, h * 0.78);
+    // Contorno exterior
+    pathLoop.moveTo(w * 0.30, h * 0.30);
+    pathLoop.quadraticBezierTo(w * 0.35, h * 0.30, w * 0.45, h * 0.30);
+    pathLoop.cubicTo(w * 0.68, h * 0.30, w * 0.68, h * 0.80, w * 0.45, h * 0.80);
+    pathLoop.quadraticBezierTo(w * 0.35, h * 0.80, w * 0.27, h * 0.80);
     pathLoop.close();
     
-    // Inner D shape (punches hole)
-    pathLoop.moveTo(w * 0.43, h * 0.38);
-    pathLoop.lineTo(w * 0.48, h * 0.38);
-    pathLoop.cubicTo(w * 0.58, h * 0.38, w * 0.58, h * 0.68, w * 0.48, h * 0.68);
-    pathLoop.lineTo(w * 0.40, h * 0.68);
+    // Contorno interior (agujero transparente)
+    pathLoop.moveTo(w * 0.36, h * 0.40);
+    pathLoop.lineTo(w * 0.43, h * 0.40);
+    pathLoop.cubicTo(w * 0.54, h * 0.40, w * 0.54, h * 0.70, w * 0.43, h * 0.70);
+    pathLoop.lineTo(w * 0.33, h * 0.70);
     pathLoop.close();
 
     canvas.drawPath(pathLoop, paintBlue);
 
-    // Draw the green checkmark/arrow
+    // Dibujamos la flecha / checkmark verde cruzando el logo
     final pathCheck = Path()
-      ..moveTo(w * 0.44, h * 0.52)
-      ..lineTo(w * 0.52, h * 0.60)
-      ..lineTo(w * 0.74, h * 0.32);
+      ..moveTo(w * 0.38, h * 0.54)
+      ..lineTo(w * 0.47, h * 0.62)
+      ..lineTo(w * 0.70, h * 0.34);
     canvas.drawPath(pathCheck, paintGreen);
 
-    // Draw the arrow head at the end of the checkmark
+    // Punta de la flecha verde (top right)
     final paintArrowHead = Paint()
       ..color = const Color(0xFF1FAF72)
       ..style = PaintingStyle.fill;
     final pathArrow = Path()
-      ..moveTo(w * 0.74, h * 0.32)
-      ..lineTo(w * 0.64, h * 0.32)
-      ..lineTo(w * 0.74, h * 0.42)
+      ..moveTo(w * 0.70, h * 0.34)
+      ..lineTo(w * 0.59, h * 0.36)
+      ..lineTo(w * 0.68, h * 0.45)
       ..close();
     canvas.drawPath(pathArrow, paintArrowHead);
+
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
+
 
